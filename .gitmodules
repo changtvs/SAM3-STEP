@@ -1,0 +1,10 @@
+[submodule "submodules/sam3"]
+	path = submodules/sam3
+	url = https://github.com/facebookresearch/sam3.git
+[submodule "submodules/etps"]
+	path = submodules/etps
+	url = https://bitbucket.org/mboben/spixel.git
+[submodule "submodules/hhts"]
+	path = submodules/hhts
+	url = https://github.com/changtvs/HHTS.git
+	branch = feat/cleanup-and-cpu-acceleration

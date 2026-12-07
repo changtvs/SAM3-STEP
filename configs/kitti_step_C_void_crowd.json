@@ -1,0 +1,54 @@
+{
+  "experiment_name": "kitti_step_val_C_void_crowd",
+  "split": "val",
+  "evaluate": true,
+  "paths": {
+    "images_root": "data/KITTI_STEP/images",
+    "gt_root": "data/KITTI_STEP/panoptic_maps",
+    "input_versioned_outputs_root": "outputs/versioned_outputs",
+    "output_versioned_outputs_root": "outputs/versioned_outputs",
+    "experiments_root": "outputs/experiments"
+  },
+  "sequences": "val",
+  "input_versions": [
+    "semantic-C_void_crowd+c35+v1+cr1+f65"
+  ],
+  "pipeline": ["short_term", "long_term", "refinement"],
+  "short_term_configs": [
+    {
+      "name": "w5+iou60",
+      "window_size": 5,
+      "min_iou": 0.60
+    }
+  ],
+  "long_term_configs": [
+    {
+      "name": "gap6-30+t80+bi0+a1x1+gAC-ar30-cd60",
+      "min_gap": 6,
+      "max_gap": 30,
+      "threshold": 0.80,
+      "bidirectional": false,
+      "num_src_anchors": 1,
+      "num_dst_anchors": 1,
+      "src_strategy": "tail",
+      "dst_strategy": "head",
+      "propagation_mode": "pair",
+      "use_area_ratio_gate": true,
+      "use_center_dist_gate": true,
+      "min_area_ratio": 0.30,
+      "max_center_dist": 0.60,
+      "use_geometry_score_bonus": false,
+      "score_weight_iou": 1.0,
+      "score_weight_box": 0.0
+    }
+  ],
+  "refinement_configs": [
+    {
+      "name": "oversegmentation-hhts+s-1+t55",
+      "oversegmentation_version": "oversegmentation-hhts+s-1",
+      "min_coverage": 0.55,
+      "ignore_thing_classes": true
+    }
+  ],
+  "skip_existing": true
+}

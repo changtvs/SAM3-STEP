@@ -1,0 +1,65 @@
+diff --git a/sam3/model/sam3_tracking_predictor.py b/sam3/model/sam3_tracking_predictor.py
+index 0fb3ff7..d2cafe1 100644
+--- a/sam3/model/sam3_tracking_predictor.py
++++ b/sam3/model/sam3_tracking_predictor.py
+@@ -65,6 +65,8 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
+         offload_video_to_cpu=False,
+         offload_state_to_cpu=False,
+         async_loading_frames=False,
++        start_frame = 0,
++        end_frame = 10,
+     ):
+         """Initialize a inference state."""
+         inference_state = {}
+@@ -89,6 +91,8 @@ class Sam3TrackerPredictor(Sam3TrackerBase):
+                 offload_video_to_cpu=offload_video_to_cpu,
+                 async_loading_frames=async_loading_frames,
+                 compute_device=inference_state["storage_device"],
++                start_frame=start_frame,
++                end_frame=end_frame,
+             )
+             inference_state["images"] = images
+             inference_state["num_frames"] = len(images)
+diff --git a/sam3/model/utils/sam2_utils.py b/sam3/model/utils/sam2_utils.py
+index e824fe1..9494d63 100644
+--- a/sam3/model/utils/sam2_utils.py
++++ b/sam3/model/utils/sam2_utils.py
+@@ -103,6 +103,8 @@ def load_video_frames(
+     img_std=(0.5, 0.5, 0.5),
+     async_loading_frames=False,
+     compute_device=torch.device("cuda"),
++    start_frame = 0,
++    end_frame = 10,
+ ):
+     """
+     Load the video frames from video_path. The frames are resized to image_size as in
+@@ -129,6 +131,8 @@ def load_video_frames(
+             img_std=img_std,
+             async_loading_frames=async_loading_frames,
+             compute_device=compute_device,
++            start_frame=start_frame,
++            end_frame=end_frame,
+         )
+     else:
+         raise NotImplementedError(
+@@ -144,6 +148,8 @@ def load_video_frames_from_jpg_images(
+     img_std=(0.5, 0.5, 0.5),
+     async_loading_frames=False,
+     compute_device=torch.device("cuda"),
++    start_frame=0,
++    end_frame=10,
+ ):
+     """
+     Load the video frames from a directory of JPEG files ("<frame_index>.jpg" format).
+@@ -169,9 +175,10 @@ def load_video_frames_from_jpg_images(
+     frame_names = [
+         p
+         for p in os.listdir(jpg_folder)
+-        if os.path.splitext(p)[-1] in [".jpg", ".jpeg", ".JPG", ".JPEG"]
++        if os.path.splitext(p)[-1] in [".jpg", ".jpeg", ".JPG", ".JPEG", ".png", ".PNG"]
+     ]
+     frame_names.sort(key=lambda p: int(os.path.splitext(p)[0]))
++    frame_names =  frame_names[start_frame:end_frame]
+     num_frames = len(frame_names)
+     if num_frames == 0:
+         raise RuntimeError(f"no images found in {jpg_folder}")

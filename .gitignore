@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg-info/
+.eggs/
+.venv/
+venv/
+
+# Build artifacts
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Datasets, checkpoints, and outputs
+data/
+checkpoints/
+outputs/
+versioned_outputs/
+experiments/
+examples/generated/
+*.npz
+
+# Logs and generated media
+*.log
+logs_*.out
+logs_*.err
+*.png
+*.jpg
+
+# Local Hugging Face weights and login credentials
+hf_cache/
+
+# Machine-local editor settings
+/.vscode/settings.json

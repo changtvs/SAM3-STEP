@@ -1,0 +1,13 @@
+[build-system]
+requires = ["scikit-build-core>=0.9", "pybind11>=2.11", "numpy"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "hhts-py"
+version = "1.0.0"
+description = "Python bindings for accelerated HHTS (CVPR 2024) superpixels"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[tool.scikit-build]
+wheel.packages = ["hhts_py"]

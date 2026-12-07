@@ -1,0 +1,12 @@
+[build-system]
+requires = ["scikit-build-core>=0.9", "pybind11>=2.11", "numpy"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "etps-py"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[tool.scikit-build]
+wheel.packages = ["etps_py"]
